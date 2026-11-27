@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I build websites like these with Claude</title>
+<meta name="description" content="The exact process behind my scroll-driven websites: brief, Claude, AI visuals, scroll film, launch. Plus a prompt you can copy.">
+<meta property="og:title" content="How I build websites like these with Claude">
+<meta property="og:description" content="Brief → Claude → AI visuals → scroll film → launch. The process plus a prompt you can copy.">
+<meta property="og:image" content="assets/clad_poster.jpg">
+<meta name="theme-color" content="#0c0d10">
+<style>
+  :root{
+    --bg:#0c0d10; --panel:#15171c; --line:#262932; --ink:#f3f1ec; --muted:#a3a7b1;
+    --accent:#ff7a1a; --accent-ink:#1a0d02; --radius:18px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:5;background:rgba(12,13,16,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .handle{font-weight:700;letter-spacing:.2px;text-decoration:none}
+  .handle span{color:var(--muted);font-weight:500}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 15px/1 var(--font)}
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-sm{padding:9px 14px;font-size:14px}
+  .kicker{display:inline-block;font:700 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:clamp(34px,8vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0 0 18px}
+  h2{font-size:clamp(26px,5.5vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+  h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  .lead{font-size:clamp(17px,2.6vw,20px);color:var(--muted);max-width:640px}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:44px 0 40px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 34px}
+  .shots{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:760px){.shots{grid-template-columns:repeat(3,1fr)}}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  figure video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+  figcaption{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-size:14px;color:var(--muted)}
+  figcaption b{color:var(--ink);font-weight:650}
+  .steps{display:grid;gap:14px;grid-template-columns:1fr;margin-top:26px;counter-reset:s}
+  @media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 18px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;font:800 14px/1 var(--font);color:var(--accent-ink);background:var(--accent)}
+  .step p{color:var(--muted);margin:0}
+  .step .tools{margin-top:12px;font:600 13px/1.4 var(--font);color:var(--ink);opacity:.85}
+  .prompt{position:relative;margin-top:22px;background:#0a0b0e;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .prompt pre{margin:0;padding:20px 18px 22px;white-space:pre-wrap;word-break:break-word;font:13.5px/1.6 var(--mono);color:#dfe3ea}
+  .prompt pre em{font-style:normal;color:var(--accent)}
+  .prompt .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .grid2{display:grid;gap:14px;grid-template-columns:1fr;margin-top:24px}
+  @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px}
+  .card p{color:var(--muted)}
+  .card.hot{border-color:rgba(255,122,26,.55);background:linear-gradient(180deg,rgba(255,122,26,.10),rgba(255,122,26,0) 70%),var(--panel)}
+  ul.clean{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+  ul.clean li{display:flex;gap:10px;color:var(--muted)}
+  ul.clean li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--accent)}
+  footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion: reduce){video{display:none!important}figure{min-height:120px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="handle" href="https://www.instagram.com/vibeben_/" rel="noopener">Ben <span>@vibeben_</span></a>
+    <a class="btn btn-accent btn-sm" href="https://ig.me/m/vibeben_" rel="noopener">DM "SITE"</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">The process</span>
+      <h1>How I build websites like these with Claude</h1>
+      <p class="lead">No template, no page builder. A clear brief, Claude for structure, copy and code, AI visuals for the scroll film. Here is the exact process, plus a prompt you can copy.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="#prompt">Copy the prompt</a>
+        <a class="btn btn-ghost" href="https://ig.me/m/vibeben_" rel="noopener">Want one built? DM "SITE"</a>
+      </div>
+      <div class="shots">
+        <figure class="big">
+          <video src="assets/clad.mp4" poster="assets/clad_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption><b>Sportswear brand</b><span>live site</span></figcaption>
+        </figure>
+        <figure>
+          <video src="assets/elektriker.mp4" poster="assets/elektriker_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption><b>Local electrician</b><span>concept site</span></figcaption>
+        </figure>
+        <figure>
+          <video src="assets/adlevate.mp4" poster="assets/adlevate_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption><b>My own agency</b><span>agency site</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">4 steps</span>
+      <h2>From brief to live site</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Brief with references</h3>
+          <p>What the business sells, who buys, the one action a visitor should take. Plus three sites the owner likes and real facts only: services, area, reviews, photos.</p>
+          <div class="tools">Tools: a notes doc, Google Maps, the client's photos</div>
+        </div>
+        <div class="step">
+          <h3>Claude builds the site</h3>
+          <p>Structure, copy and code in one single HTML file. Mobile first, one accent colour, max two fonts. I iterate section by section until every line is true and every block earns its place.</p>
+          <div class="tools">Tools: Claude</div>
+        </div>
+        <div class="step">
+          <h3>AI visuals and the scroll film</h3>
+          <p>Keyframes as images, then short video clips between them. Stitched together, the film plays as you scroll, so the page tells a story instead of listing services.</p>
+          <div class="tools">Tools: Nano Banana (images), Kling (image to video), GSAP ScrollTrigger</div>
+        </div>
+        <div class="step">
+          <h3>Polish and launch</h3>
+          <p>Check on a real phone, cut what slows it down, test the form, then put it online on any static host and connect the domain.</p>
+          <div class="tools">Tools: phone + desktop check, any static host</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prompt">
+    <div class="wrap">
+      <span class="kicker">Copy it</span>
+      <h2>The prompt I start with</h2>
+      <p class="lead">Fill in the parts in orange. Give Claude real facts, not adjectives.</p>
+      <div class="prompt">
+        <div class="bar"><span>prompt.txt</span><button class="btn btn-accent btn-sm" id="copy" type="button">Copy</button></div>
+<pre id="ptext">You are a senior web designer and front-end developer.
+Build a single-file, mobile-first website (HTML, CSS, JS, no frameworks) for <em>[BUSINESS NAME]</em>, a <em>[TYPE OF BUSINESS]</em> in <em>[CITY]</em>.
+
+Audience: <em>[WHO BUYS]</em>
+Goal: one action only: <em>[e.g. request a quote / book a call]</em>
+Style: like <em>[REFERENCE SITE 1]</em>, <em>[REFERENCE SITE 2]</em>, <em>[REFERENCE SITE 3]</em>. Mood in one sentence: <em>[...]</em>
+
+Structure:
+1. Hero: one clear promise, one button.
+2. Scroll story: a sticky section where the image changes as you scroll (I will add the video clips later, use placeholders).
+3. Services: max 6, one line each.
+4. Proof: real reviews or numbers from the facts below.
+5. Short form, then footer with contact and legal links.
+
+Rules:
+- Use only the facts below. No lorem ipsum, no invented claims.
+- One accent colour, max two fonts, big type, lots of space.
+- Fast on mobile, no layout shift, works without JavaScript for the text.
+
+Facts:
+<em>[services, area, opening hours, phone, reviews, anything true]</em></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Two ways</span>
+      <h2>Build it yourself, or let me build it</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>Build it yourself</h3>
+          <p>Take the prompt above, follow the four steps and send me what you built. I like seeing it.</p>
+          <ul class="clean">
+            <li>Start with the brief, not with the design</li>
+            <li>One section at a time, check it on your phone</li>
+            <li>Add the scroll film last</li>
+          </ul>
+          <div class="cta-row" style="margin-bottom:0"><a class="btn btn-ghost" href="#prompt">Back to the prompt</a></div>
+        </div>
+        <div class="card hot">
+          <h3>Want one for your business?</h3>
+          <p>Send me a DM with the word "SITE" and two lines about your business. I reply personally.</p>
+          <div class="cta-row" style="margin-bottom:0"><a class="btn btn-accent" href="https://ig.me/m/vibeben_" rel="noopener">DM "SITE" on Instagram</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built with Claude by Ben · <a href="https://www.instagram.com/vibeben_/" rel="noopener">@vibeben_</a></span>
+    <span>Benjamin Yüksel · Adlevate, Berlin · <a href="https://adlevate.de/impressum" rel="noopener">Legal notice</a> · <a href="https://adlevate.de/datenschutz" rel="noopener">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', async function () {
+    var t = document.getElementById('ptext').innerText;
+    try { await navigator.clipboard.writeText(t); this.textContent = 'Copied'; }
+    catch (e) { var r = document.createRange(); r.selectNodeContents(document.getElementById('ptext'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r); this.textContent = 'Selected'; }
+    var b = this; setTimeout(function () { b.textContent = 'Copy'; }, 1800);
+  });
+</script>
+</body>
+</html>
